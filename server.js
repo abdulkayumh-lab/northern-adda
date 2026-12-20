@@ -22,7 +22,7 @@ const MAX_MESSAGE_LENGTH = 500;
 
 const VALID_MOODS = {
   adda: '☕ Casual Adda',
-  deep: '🌙 Deep Talk',
+  deep: '💭 Life & Advice',
   fun: '😂 Fun & Memes',
   study: '🎓 Campus Life'
 };
