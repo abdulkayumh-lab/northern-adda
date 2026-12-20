@@ -63,7 +63,15 @@ function playPop(freq = 580) {
     osc.stop(ctx.currentTime + 0.14);
   } catch {}
 }
-
+// Dynamic time-of-day mood label
+const moodLabel = document.getElementById('moodLabel');
+if (moodLabel) {
+  const hour = new Date().getHours();
+  if (hour >= 5 && hour < 12) moodLabel.textContent = 'Pick your mood this morning';
+  else if (hour >= 12 && hour < 17) moodLabel.textContent = 'Pick your mood this afternoon';
+  else if (hour >= 17 && hour < 20) moodLabel.textContent = 'Pick your mood this evening';
+  else moodLabel.textContent = 'Pick your mood tonight';
+}
 // Theme & Sound toggles
 const savedTheme = localStorage.getItem('rs_theme') || 'dark';
 document.documentElement.setAttribute('data-theme', savedTheme);
