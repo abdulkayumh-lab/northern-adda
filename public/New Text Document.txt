@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RangpurStraners — Anonymous Random Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand" id="logoBtn">
+        <span class="brand-dot"></span>
+        <span class="brand-name">RangpurStraners</span>
+      </div>
+      <div class="topbar-right">
+        <div class="online-pill" title="Strangers currently online">
+          <span class="pulse"></span>
+          <span id="onlineCount">1</span> online
+        </div>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle Dark/Light Mode" title="Toggle Theme">
+          ☀️
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="homeView" class="view active">
+      <section class="hero-card">
+        <div class="badge">Text only • No signup • Zero history</div>
+        <h1>Chat with a random stranger in Rangpur</h1>
+        <p class="subtitle">
+          রংপুরের অচেনা কারো সাথে কথা বলুন — কোনো অ্যাকাউন্ট ছাড়াই।<br />
+          Type in Bangla, Banglish, or English. Chats vanish when you leave.
+        </p>
+
+        <!-- Region Selector -->
+        <div class="control-group">
+          <label class="control-label">Who do you want to meet?</label>
+          <div class="segmented">
+            <button type="button" class="seg-btn active" data-region="rangpur">
+              📍 Rangpur Only
+            </button>
+            <button type="button" class="seg-btn" data-region="anywhere">
+              🌍 Anywhere (BD &amp; World)
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Interests -->
+        <div class="control-group">
+          <label class="control-label">Interests <span class="muted">(optional — match faster or leave blank)</span></label>
+          <div class="interest-presets" id="presetTags">
+            <button type="button" class="tag-chip" data-tag="carmichael">Carmichael College</button>
+            <button type="button" class="tag-chip" data-tag="brur">BRUR</button>
+            <button type="button" class="tag-chip" data-tag="rangpur city">Rangpur City</button>
+            <button type="button" class="tag-chip" data-tag="cricket">Cricket</button>
+            <button type="button" class="tag-chip" data-tag="adda">Adda</button>
+            <button type="button" class="tag-chip" data-tag="music">Music</button>
+            <button type="button" class="tag-chip" data-tag="tech">Tech</button>
+          </div>
+          <div class="custom-tag-row">
+            <input type="text" id="customInterestInput" placeholder="Add custom interest & press Enter..." maxlength="24" />
+          </div>
+          <div id="selectedInterests" class="selected-tags"></div>
+        </div>
+
+        <button id="startBtn" class="primary-btn">
+          Start Chatting →
+        </button>
+
+        <div class="trust-notes">
+          <span>🔒 Anonymous</span>
+          <span>🛡️ Auto-filtered for safety</span>
+          <span>🔞 18+ Only</span>
+        </div>
+      </section>
+
+      <footer class="footer-links">
+        <button type="button" class="link-btn" data-modal="safetyModal">Safety &amp; Rules</button>
+        <span>•</span>
+        <button type="button" class="link-btn" data-modal="privacyModal">Privacy (Zero History)</button>
+      </footer>
+    </main>
+
+    <!-- CHAT VIEW -->
+    <main id="chatView" class="view">
+      <div class="chat-header-bar">
+        <div class="chat-status-info">
+          <span id="chatStatusDot" class="status-dot searching"></span>
+          <div>
+            <div id="chatStatusText" class="chat-status-title">Looking for a stranger...</div>
+            <div id="chatSubText" class="chat-status-sub">Region: Rangpur</div>
+          </div>
+        </div>
+        <div class="chat-actions-top">
+          <button id="reportBtn" class="danger-outline-btn" disabled title="Report &amp; Block">
+            🚩 Report
+          </button>
+        </div>
+      </div>
+
+      <div id="messagesArea" class="messages-area">
+        <!-- Messages injected dynamically -->
+      </div>
+
+      <div id="typingIndicator" class="typing-indicator hidden">
+        Stranger is typing<span>.</span><span>.</span><span>.</span>
+      </div>
+
+      <div class="chat-composer">
+        <button id="nextBtn" class="secondary-btn" title="Shortcut: Esc">
+          Next
+        </button>
+        <input
+          type="text"
+          id="messageInput"
+          placeholder="Type a message in Bangla or English..."
+          maxlength="500"
+          autocomplete="off"
+          disabled
+        />
+        <button id="sendBtn" class="send-btn" disabled>Send</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- 18+ & RULES GATE MODAL -->
+  <div id="rulesModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Before you chat</h2>
+      <p class="modal-sub">Please read these short rules to keep RangpurStraners safe:</p>
+      <ul class="rules-list">
+        <li><strong>18+ Only:</strong> You must be at least 18 years old to use this site.</li>
+        <li><strong>Be Respectful:</strong> No harassment, hate speech, threats, or bullying.</li>
+        <li><strong>Keep It Clean:</strong> No sexual content, sexting, or NSFW requests.</li>
+        <li><strong>Protect Privacy:</strong> Phone numbers, links, and personal info are blocked.</li>
+        <li><strong>No Spam/Ads:</strong> Do not promote pages, shops, or channels.</li>
+      </ul>
+      <label class="checkbox-row">
+        <input type="checkbox" id="agreeCheckbox" />
+        <span>I confirm I am <strong>18 or older</strong> and agree to the rules.</span>
+      </label>
+      <div class="modal-actions">
+        <button id="cancelRulesBtn" class="ghost-btn">Cancel</button>
+        <button id="confirmEnterBtn" class="primary-btn" disabled>Enter Chat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT MODAL -->
+  <div id="reportModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Report &amp; Block Stranger</h2>
+      <p class="modal-sub">
+        Reporting ends this chat immediately and saves only this conversation for safety review.
+      </p>
+      <select id="reportReason" class="select-input">
+        <option value="Harassment or hate speech">Harassment or hate speech</option>
+        <option value="Sexual or inappropriate content">Sexual or inappropriate content</option>
+        <option value="Spam, scam, or advertising">Spam, scam, or advertising</option>
+        <option value="Sharing personal details">Sharing someone's personal details</option>
+        <option value="Underage user">Underage user (under 18)</option>
+      </select>
+      <div class="modal-actions">
+        <button id="cancelReportBtn" class="ghost-btn">Cancel</button>
+        <button id="confirmReportBtn" class="danger-btn">Report &amp; End Chat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAFETY INFO MODAL -->
+  <div id="safetyModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Safety &amp; Moderation</h2>
+      <p class="modal-sub">
+        Every message passes through an automated filter before delivery. Phone numbers and external links are blocked automatically.
+        If someone makes you uncomfortable, tap <strong>Next</strong> or <strong>Report</strong> immediately.
+      </p>
+      <div class="modal-actions">
+        <button class="primary-btn close-info-modal">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY INFO MODAL -->
+  <div id="privacyModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Privacy Policy (Zero History)</h2>
+      <p class="modal-sub">
+        RangpurStraners requires no account, email, or phone number. Normal conversations are never saved to a database and disappear from memory the moment both people leave. Only reported chats are logged for moderation.
+      </p>
+      <div class="modal-actions">
+        <button class="primary-btn close-info-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
