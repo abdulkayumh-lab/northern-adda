@@ -45,7 +45,7 @@ const reportReason = document.getElementById('reportReason');
 const cancelReportBtn = document.getElementById('cancelReportBtn');
 const confirmReportBtn = document.getElementById('confirmReportBtn');
 
-// Soft Web Audio Notification Pop (no mp3 required)
+// Soft Web Audio Notification Pop
 function playPop(freq = 580) {
   if (!soundEnabled) return;
   try {
@@ -206,11 +206,12 @@ function enterChatAndSearch() {
 }
 
 function showRadarSearching() {
+  const isRangpur = selectedRegion === 'rangpur';
   messagesArea.innerHTML = `
     <div class="radar-box">
       <div class="radar-ring">📡</div>
-      <div><strong>Scanning ${selectedRegion === 'rangpur' ? 'Rangpur' : 'everywhere'}...</strong></div>
-      <div class="radar-tip">Tip: Once matched, tap ☕ to send cha or 🎲 for an instant Rangpur icebreaker!</div>
+      <div><strong>Scanning ${isRangpur ? 'Rangpur' : 'everywhere'}...</strong></div>
+      <div class="radar-tip">Tip: Once matched, tap ☕ to send cha or 🎲 for an instant ${isRangpur ? 'Rangpur ' : ''}icebreaker!</div>
     </div>
   `;
 }
@@ -392,7 +393,7 @@ socket.on('icebreaker_card', ({ prompt }) => {
   card.className = 'special-card icebreaker-card';
   const label = document.createElement('div');
   label.className = 'icebreaker-label';
-  label.textContent = '🎲 Rangpur Icebreaker';
+  label.textContent = selectedRegion === 'rangpur' ? '🎲 Rangpur Icebreaker' : '🎲 Icebreaker';
   const body = document.createElement('div');
   body.textContent = prompt;
   card.appendChild(label);
@@ -405,9 +406,10 @@ socket.on('icebreaker_card', ({ prompt }) => {
 socket.on('cha_toast', ({ fromMe }) => {
   const card = document.createElement('div');
   card.className = 'special-card cha-card';
+  const chaName = selectedRegion === 'rangpur' ? 'Rangpur cha' : 'cha';
   card.textContent = fromMe
-    ? '☕ You poured a hot cup of Rangpur cha for the stranger!'
-    : '☕ Stranger poured you a hot cup of Rangpur cha!';
+    ? `☕ You poured a hot cup of ${chaName} for the stranger!`
+    : `☕ Stranger poured you a hot cup of ${chaName}!`;
   messagesArea.appendChild(card);
   messagesArea.scrollTop = messagesArea.scrollHeight;
   if (!fromMe) playPop(680);
