@@ -40,6 +40,17 @@ const RANGPUR_ICEBREAKERS = [
   'Street fuchka near Jahaj Company or homemade snacks at home?'
 ];
 
+const GENERAL_ICEBREAKERS = [
+  'What is one song you have been listening to on repeat this week?',
+  'Tea (Cha) or Coffee — and how many cups a day?',
+  'Early bird or 2 AM overthinker? Be honest!',
+  'If you could travel anywhere tonight, where would you go?',
+  'Tell the stranger one good thing that happened to you recently.',
+  'What is a movie or series you can rewatch anytime?',
+  'Rainy evening with khichuri or chilly winter night with cha?',
+  'What skill or hobby have you always wanted to learn?'
+];
+
 function filterMessage(rawText) {
   let text = rawText.trim();
   if (!text) return { blocked: true, reason: 'Empty message' };
@@ -228,6 +239,7 @@ io.on('connection', (socket) => {
     if (socket.roomId) endRoom(socket, 'partner_left');
 
     const cleanRegion = region === 'anywhere' ? 'anywhere' : 'rangpur';
+    socket.currentRegion = cleanRegion;
     const cleanMood = VALID_MOODS[mood] ? mood : 'adda';
     const cleanInterests = Array.isArray(interests)
       ? interests
@@ -294,7 +306,6 @@ io.on('connection', (socket) => {
     });
   });
 
-  // Unique feature: Shared Rangpur Icebreaker Prompt
   socket.on('send_icebreaker', () => {
     if (!socket.roomId) return;
     const now = Date.now();
@@ -305,13 +316,13 @@ io.on('connection', (socket) => {
     }
     socket.lastSpecialAt = now;
 
-    const prompt =
-      RANGPUR_ICEBREAKERS[Math.floor(Math.random() * RANGPUR_ICEBREAKERS.length)];
+    const pool =
+      socket.currentRegion === 'rangpur' ? RANGPUR_ICEBREAKERS : GENERAL_ICEBREAKERS;
+    const prompt = pool[Math.floor(Math.random() * pool.length)];
 
     io.to(socket.roomId).emit('icebreaker_card', { prompt });
   });
 
-  // Unique feature: Send a virtual cup of Rangpur Cha
   socket.on('send_cha', () => {
     if (!socket.roomId) return;
     const now = Date.now();
